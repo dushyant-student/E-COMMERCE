@@ -7,6 +7,15 @@ export default async function Page({params}){
     const collection = await getCollection({id : collectionid})
     
     if (!collection) return <main className="p-10 text-center">Collection not found.</main>;
+
+    if (collection?.length == 0) {
+
+        return  <div className="flex flex-col justify-center items-center p-5 mt-5 md:px-10 md:py-5 w-full">
+             <h1 className="text-center font-bold text-semibold text-4xl mb-8">{collection.name}</h1>
+            <h1 className="font-bold" >Product Is Not Avilable!</h1>
+        </div>
+
+    }
     
     return  (
         <main className="flex justify-center p-5 md:px-10 md:py-5 w-full" key={collectionid}>

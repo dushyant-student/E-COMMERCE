@@ -46,24 +46,22 @@ export const getFeaturedProducts = async () => {
 
 
 export const getProduct = async ({ id }) => {
-  const snapshot = await getDoc(
-    doc(db, "products", id)
-  );
+  const snapshot = await getDoc(doc(db, "products", id));
 
   if (!snapshot.exists()) {
     return null;
   }
 
- 
-    const data = snapshot.data();
+  const data = snapshot.data();
 
-    return {
-      ...data,
-      id: snapshot.id,
-      timestampCreate:
-        data.timestampCreate?.toDate().toISOString() || null,
-    };
+  return {
+    ...data,
+    id: snapshot.id,
+
+    timestampCreate: convertTimestamp(data.timestampCreate),
+    timestampUpdate: convertTimestamp(data.timestampUpdate),
   };
+};
 
 
   
@@ -78,4 +76,28 @@ export const getProductsByCategory = async ({
   const snapshot = await getDocs(q);
 
   return snapshot.docs.map(formatProduct);
+};
+
+
+
+const convertTimestamp = (value) => {
+  if (!value) return null;
+
+  if (typeof value.toDate === "function") {
+    return value.toDate().toISOString();
+  }
+
+  if (value instanceof Date) {
+    return value.toISOString();
+  }
+
+  if (typeof value === "string" || typeof value === "number") {
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime())
+      ? null
+      : date.toISOString();
+  }
+
+  return null;
 };

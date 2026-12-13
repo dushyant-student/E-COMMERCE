@@ -6,12 +6,7 @@ import { usePathname, useRouter } from "next/navigation"
 import Header from "./Header"
 import Sidebar from "./Sidebar"
 import { useAuth } from "@/context/AuthContext"
-// import { useAdmin } from "@/app/lib/firestore/admins/read"
-
-
 import { Button } from "@heroui/react"
-import { signOut } from "firebase/auth"
-import { auth } from "@/app/lib/firebase"
 import { CircularProgress } from "@mui/material"
 
 
@@ -54,10 +49,7 @@ export default function AdminLayout({ children }) {
 
     }, [])
 
-    const handleLogout = async () => {
-        await signOut(auth)
-        router.replace("/login")
-    }
+
 
     // Authentication loading
     if (isLoading) {
@@ -80,42 +72,6 @@ export default function AdminLayout({ children }) {
         )
     }
 
-    // Admin data loading
-    // if (adminLoading) {
-    //     return (
-    //         <div className="h-screen w-full flex justify-center items-center">
-    //             <CircularProgress />
-    //         </div>
-    //     )
-    // }
-
-    // Admin fetch error
-    // if (error) {
-    //     return (
-    //         <div className="h-screen flex flex-col justify-center items-center gap-4">
-    //             <h1 className="text-red-500">
-    //                 Failed to verify admin.
-    //             </h1>
-    //             <Button onPress={handleLogout}>
-    //                 Logout
-    //             </Button>
-    //         </div>
-    //     )
-    // }
-
-    // User is not an admin
-    // if (!admin) {
-    //     return (
-    //         <div className="h-screen flex flex-col justify-center items-center gap-4">
-    //             <h1>You are not an admin.</h1>
-    //             <p>{user.email}</p>
-
-    //             <Button onPress={handleLogout}>
-    //                 Logout
-    //             </Button>
-    //         </div>
-    //     )
-    // }
 
     // Admin dashboard
     return (

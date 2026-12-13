@@ -48,6 +48,10 @@ export const createNewProduct = async ({ data, featureImage, imageList = [], use
   return newId;
 };
 
+
+
+
+
 // UPDATE PRODUCT
 export const updateProduct = async ({
   data,
@@ -81,7 +85,7 @@ export const updateProduct = async ({
 
   let newFeature = null;
 
-  // Upload new feature image (single)
+  // Upload new feature image
   if (featureImage) {
     newFeature = await uploadImage(featureImage, "products");
 
@@ -89,9 +93,12 @@ export const updateProduct = async ({
     featureImagePublicId = newFeature.publicId;
   }
 
-  // Upload new gallery images (multiple)
+  // Upload new gallery images
   if (imageList.length > 0) {
-    const uploadedGallery = await uploadImages( imageList, "products" );
+    const uploadedGallery = await uploadImages(
+      imageList,
+      "products"
+    );
 
     gallery = [
       ...gallery,
@@ -102,9 +109,6 @@ export const updateProduct = async ({
     ];
   }
 
-
-
-
   // Remove selected gallery images
   const removedIds = removedImages.map((item) =>
     typeof item === "string" ? item : item.publicId
@@ -114,8 +118,11 @@ export const updateProduct = async ({
     (item) => !removedIds.includes(item.publicId)
   );
 
-  // Update Firestore
+  // Update all product details
   await updateDoc(productRef, {
+    ...data,
+
+    id: data.id,
     title: data.title.trim(),
 
     featureImageURL,
@@ -126,7 +133,7 @@ export const updateProduct = async ({
     timestampUpdate: serverTimestamp(),
   });
 
-  // Delete old images after successful Firestore update
+  // Delete old images after successful update
   const imagesToDelete = [...removedIds];
 
   if (newFeature && oldData.featureImagePublicId) {
@@ -136,6 +143,11 @@ export const updateProduct = async ({
   await Promise.all(
     imagesToDelete.map(deleteCloudinaryImage)
   );
+
+  return {
+    success: true,
+    message: "Product updated successfully!",
+  };
 };
 
 

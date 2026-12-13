@@ -1,13 +1,7 @@
 
 import { useEffect, useState } from "react";
 
-export default function Images({
-  data,
-  featureImage,
-  setFeatureImage,
-  imageList,
-  setImageList,
-}) {
+export default function Images({ data, featureImage, setFeatureImage, imageList, setImageList,}) {
   const [existingImages, setExistingImages] = useState([]);
 
   // Existing images from Firestore
@@ -27,7 +21,7 @@ export default function Images({
   }));
 
 
-  console.log(newImagePreviews)
+ 
   return (
     <section className="flex-1 flex flex-col gap-3 bg-white border p-4 rounded-xl">
       <h1 className="font-semibold">Images</h1>

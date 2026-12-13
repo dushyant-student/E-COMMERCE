@@ -8,6 +8,7 @@ import { createNewProduct, updateProduct } from "@/app/lib/firestore/products/wr
 import { useSearchParams } from "next/navigation"
 import { getProduct } from "@/app/lib/firestore/products/read_server"
 import { useAuth } from "@/context/AuthContext"
+import toast from "react-hot-toast"
 
 export default function page() {
     const {user} = useAuth();
@@ -26,7 +27,7 @@ export default function page() {
                 if (!res) {
                     console.log("No products found with id:", id);  
                 } else {
-                    console.log("products data fetched:", res);
+                  
                     setData(res);   
                 }
             } catch (error) {
@@ -53,14 +54,15 @@ export default function page() {
         setIsLoading(true)
         try {
             if (id) {
-                await updateProduct({ data: { ...data, id }, featureImage, imageList });
+                const res = await updateProduct({ data: { ...data, id }, featureImage, imageList });
+                
             } else {
                 await createNewProduct({ data, featureImage, imageList ,user });
             }
             setData(null)
             setFeatureImage(null)
             setImageList([])
-            alert(id ? "Product updated successfully." : "Product created successfully.")
+            toast.success(id ? "Product updated successfully." : "Product created successfully.")
         } catch (error) {
             console.log(error?.message)
             alert(error?.message || "Unable to save product.")

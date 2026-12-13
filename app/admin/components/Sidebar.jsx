@@ -21,7 +21,7 @@ export default function Sidebar() {
         { name: "customers", link: "/admin/customers" ,icon : <Users />},
         { name: "reviews", link: "/admin/reviews" ,icon : <Stars />},
         { name: "collections", link: "/admin/collections" ,icon : <Boxes/>},
-        { name: "admins", link: "/admin/admins" ,icon : <ShieldCheck />}, 
+        
     ]  
         
     
@@ -40,7 +40,9 @@ export default function Sidebar() {
             <div className="flex justify-center">
             <button className="flex gap-2 items-center hover:bg-gray-200 rounded-xl p-2 "
             onClick={async () => {
-                    try {
+                try {
+                        const res = confirm("Do You Want to LogOut? or Exist?");
+                        if (!res) return ;
                         await toast.promise(signOut(auth), {
                             error :(e)=> e?.message,
                             loading : "Logging out",

@@ -2,14 +2,12 @@
 
 import { useBrands } from "@/app/lib/firestore/brands/read";
 import { useCategories } from "@/app/lib/firestore/categories/read";
+import { useAuth } from "@/context/AuthContext";
 
 export default function BasicDetails( {data , handleData}) {
-    // const {data :brands } =useBrands();
-    const {data : brands} = useBrands();
-    const {data : categories} = useCategories()
-    // const {data : products } = getproducts()
-   
-
+    const { user } = useAuth();
+    const {data : brands} = useBrands({userId:user?.uid});
+    const {data : categories} = useCategories({userId: user?.uid})
 
 
     return (
