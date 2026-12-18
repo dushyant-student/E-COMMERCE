@@ -43,7 +43,7 @@ export default function Collections({ collections }) {
 
 
   return (
-    <div className="overflow-hidden p-5 bg-blue-50">
+    <div className=" p-5 bg-blue-50">
       <Slider {...settings}>
 
         {collections?.map((collection) => {

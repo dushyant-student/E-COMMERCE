@@ -24,7 +24,7 @@ export default async function Home() {
   
 
   return (
-    <main className="flex flex-col w-screen overflow-hidden">
+    <main className="flex flex-col w-screen">
       <Header />
       <FeaturedProductsSlider  featuredProducts={featuredProducts} />  
       <Collections collections={collections} />
