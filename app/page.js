@@ -22,13 +22,9 @@ export default async function Home() {
   ])
 
   
-  // console.log(featuredProducts,"ppppp");
-  // console.log(categories,"categories")
-  // console.log(products,"products")
-  // console.log(footerBrands,"brands")
 
   return (
-    <main className="flex flex-col w-screen">
+    <main className="flex flex-col w-screen overflow-hidden">
       <Header />
       <FeaturedProductsSlider  featuredProducts={featuredProducts} />  
       <Collections collections={collections} />
@@ -36,9 +32,8 @@ export default async function Home() {
       <ProductsGridView products={products} />
       <CostomerReview/>
       <FooterBrands footerBrands ={footerBrands} />
-    <Footer/>
+      <Footer/>
       
-        
     </main>
   );
 }

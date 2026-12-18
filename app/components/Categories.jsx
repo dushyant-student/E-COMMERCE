@@ -42,7 +42,7 @@ export default function Catagories({ categories }) {
 
 
   return (
-    <div className="">
+    <div >
       <div className="flex justify-center">
         <h1 className="font-semibold text-xl p-4  ">Shop By Category</h1>
       </div>

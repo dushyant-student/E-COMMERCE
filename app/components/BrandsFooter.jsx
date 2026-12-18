@@ -41,7 +41,7 @@ export default function FooterBrands({ footerBrands }) {
 
   
   return (
-    <div className="p-10  ">
+    <div className="p-10 ">
       <div className="flex justify-center pb-2">
           <h1 className="font-semibold text-xl ">Brands </h1>
       </div>
