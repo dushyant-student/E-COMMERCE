@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className='flex flex-col gap-3 w-full bg-blue-100 border-t p-5 md:p-10'>
         <div className='flex flex-cols md:flex-row md:justify-between gap-3'>
-            <img className='h-8 w-20'  src="/logo.png" alt="Logo"/>
+            <img className='h-8 w-20'  src="/svgs/web_logo.png" alt="Logo"/>
             <div className='flex flex-cols md:flex-row gap-14'>
                 <div className='flex gap-2 item-center '>
                     <Phone size={20} className='text-blue-500'/>

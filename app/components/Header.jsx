@@ -23,7 +23,7 @@ function Header() {
       <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-gray-500 overflow-hidden">
 
         {/* MAIN NAVBAR */}
-        <nav className="max-w-400 mx-auto px-5 md:px-10 lg:px-16 h-20 flex items-center justify-between">
+        <nav className="max-w-400 px-5 md:px-10 lg:px-16 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center shrink-0">
             <Image src="/svgs/web_logo.png" alt="Store Logo" width={120} height={60} priority className="w-24 md:w-28 h-auto object-contain" />
           </Link>

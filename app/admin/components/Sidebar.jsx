@@ -30,7 +30,7 @@ export default function Sidebar() {
 
     return (
         <section className="sticky top-0 flex flex-col gap-10 bg-white border-r px-5 py-3 h-screen">
-            <img src="/logo.png" alt="logo" className="w-40 h-20 object-cover" />
+            <img src="/svgs/web_logo.png" alt="logo" className="w-40 h-20 object-cover" />
             <ul className="flex-1 h-full overflow-y-auto flex flex-col gap-4">
                 {menulist.map((item, index) => (        
                     <Tab item={item} key={index} />

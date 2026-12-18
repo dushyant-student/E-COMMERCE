@@ -159,7 +159,7 @@ export default function LoginPage() {
 
           <div>
             <img
-              src="/logo.png"
+              src="/svgs/web_logo.png"
               alt="Store Logo"
               className="h-12 w-auto object-contain"
             />
@@ -202,7 +202,7 @@ export default function LoginPage() {
           {/* Mobile Logo */}
           <div className="mb-8 md:hidden">
             <img
-              src="/logo.png"
+              src="/svgs/web_logo.png"
               alt="Store Logo"
               className="h-10 w-auto object-contain"
             />
